@@ -1,0 +1,5 @@
+/dev
+/site/
+.idea/
+.DS_Store
+.env
