@@ -64,8 +64,8 @@ pip install git+https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit
 ```
 
 In a notebook (in Colab, say), the same with `%pip install`. Its only dependency is Pillow 9.0 or newer, which Colab
-already has. Each task has a notebook in the toolkit's `notebooks/` folder that loads the data, runs the baselines and
-submits. The [toolkit's README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit) is the reference.
+already has. A task's notebook, in the toolkit's `notebooks/` folder, loads its data, runs the baselines and submits:
+`colophons.ipynb` for the colophons, the others' as they come. The [toolkit's README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit) is the reference.
 
 ## GPU pods
 
