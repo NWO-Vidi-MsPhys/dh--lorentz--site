@@ -20,3 +20,8 @@ iframe.leaderboard {
 .md-typeset__table {
   max-width: 100%;
 }
+
+/* The programme's times stay on one line. */
+.programme td:first-child {
+  white-space: nowrap;
+}

@@ -4,6 +4,8 @@ All sessions are at the Lorentz Center@lambda ([how to get there](practical.md#g
 [Lorentz Center's page](https://www.lorentzcenter.nl/universal-access-to-medieval-manuscripts.html) has the programme
 as a PDF too.
 
+<div class="programme" markdown>
+
 ## Day 1, Monday 7 December: Introduction
 
 | Time | |
@@ -49,3 +51,5 @@ Only on Wednesday:
 | 12.30 – 13.30 | **Lunch** |
 | 13.30 – 14.30 | **Joint conclusion: Deciding on Future directions**<br>A joint discussion to decide on the elements that are suitable for further development, based on the outcomes and needs identified during the week. |
 | 14.30 – 14.45 | **Closing remarks** |
+
+</div>
