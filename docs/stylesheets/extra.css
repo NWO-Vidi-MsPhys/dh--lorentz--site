@@ -1,0 +1,22 @@
+/* The leaderboard's Space, full width; tall enough for a task's table without a second scroll bar. */
+iframe.leaderboard {
+  display: block;
+  width: 100%;
+  height: 1100px;
+  max-height: 85vh;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  margin: 1em 0;
+}
+
+/* The drawings of a task's data: never wider than the text, on a white ground in both palettes. */
+.md-typeset figure img[src$=".svg"] {
+  background: #fff;
+  border-radius: 0.2rem;
+  max-width: 100%;
+}
+
+/* Wide tables scroll inside the page on phones. */
+.md-typeset__table {
+  max-width: 100%;
+}

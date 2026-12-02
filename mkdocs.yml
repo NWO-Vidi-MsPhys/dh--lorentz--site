@@ -1,0 +1,69 @@
+site_name: Universal Access to Medieval Manuscripts
+site_description: >-
+  The workshop "Universal Access to Medieval Manuscripts", 7-11 December 2026, Lorentz Center, Leiden:
+  the programme, the shared tasks, their data, the leaderboard and practical information.
+site_url: https://nwo-vidi-msphys.github.io/dh--lorentz--site/
+repo_url: https://github.com/NWO-Vidi-MsPhys/dh--lorentz--site
+repo_name: dh--lorentz--site
+edit_uri: ""
+copyright: Texts © 2026 Gleb Schmidt, under CC BY 4.0.
+
+nav:
+  - Home: index.md
+  - Programme: programme.md
+  - Tasks:
+      - Find the colophons: tasks/colophons.md
+      - Find where texts begin: tasks/beginnings.md
+      - Find the described decorations: tasks/decorations.md
+  - Leaderboard: leaderboard.md
+  - Practical information:
+      - The week, the data and the services: practical.md
+      - Your team's GPU pod: gpu-pod.md
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: brown
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: brown
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
