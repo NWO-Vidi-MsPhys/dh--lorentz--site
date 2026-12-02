@@ -6,7 +6,6 @@ site_url: https://nwo-vidi-msphys.github.io/dh--lorentz--site/
 repo_url: https://github.com/NWO-Vidi-MsPhys/dh--lorentz--site
 repo_name: dh--lorentz--site
 edit_uri: ""
-copyright: Texts © 2026 Gleb Schmidt, under CC BY 4.0.
 
 nav:
   - Home: index.md
