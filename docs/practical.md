@@ -109,8 +109,5 @@ costs. A model that takes images takes a page too, as a `data:` URL or a link.
 
 ## Dify
 
-[Dify](https://dify.ai) builds applications on language models without code: chat assistants, workflows,
-knowledge bases to search. Every participant is invited by e-mail into the workshop's Dify workspace: follow the
-invitation to log in. The workspace's models, through OpenRouter, are ready to use there, with no key of your own.
-
-Lighter versions of the tasks, built in Dify, come during the week; this page will link them.
+[Dify](https://dify.ai) builds applications on language models without code. During the workshop, it is used to
+demonstrate agentic workflows.

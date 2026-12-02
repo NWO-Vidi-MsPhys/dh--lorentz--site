@@ -22,11 +22,11 @@ Version 2026-12-02.
 
 Given one or more descriptions of decorations and a digital reproduction of a late medieval manuscript, find the page and the region of each described decoration.
 
-You will get 112 data points, the items of dev and test (16 in dev, with their answers, and 96 in test), each being a description of one decoration: a full-page miniature, a smaller miniature, a historiated initial, a drawing, etc. With each data point, you receive all canvases of a IIIF manifest of the manuscript that contains it. Data points may share a manifest, and a single canvas can contain more than one of them.
+You will get 112 data points, the items of dev and test (16 in dev, with their answers, and 96 in test), each being a description of one decoration: a full-page miniature, a smaller miniature, a historiated initial, a drawing, etc. With each data point, you receive all pages of the manuscript's digital reproduction, as images. Data points may share a manuscript, and a single page can contain more than one of them.
 
 For each data point, provide:
 
-- the page in the given IIIF manifest that contains the described decoration;
+- the page of the manuscript that contains the described decoration;
 - a bounding box on the identified page that surrounds the described decoration (`[x, y, width, height]`, in the page image's pixels).
 
 The task focuses on two scenes. The decorations were selected by RKD, and nearly all show the Annunciation (Iconclass `73A5`) or the Crucifixion (`73D6`): in dev, 6 Annunciations and 10 Crucifixions of 16 items; in test, 39 Annunciations and 54 Crucifixions of 96 items, and 3 items in all show another subject. Train covers every subject: among its 12,087 images, 193 show the Annunciation and 219 the Crucifixion; their codes select them. The other scenes in a manuscript are what the right page has to be told apart from.
@@ -44,7 +44,7 @@ The painted image with its frame; for a historiated initial, the initial. Border
 
 | Split | Items | Manuscripts | Pages |
 |---|---|---|---|
-| `train` | 12,087 images | 582 | 2,168 photos of whole pages |
+| `train` | 12,087 images | 473 | 2,168 photos of whole pages |
 | `dev` | 16 | 7 | 1,565 |
 | `test` | 96 | 58 | 17,611 |
 
@@ -54,7 +54,7 @@ Since the data was prepared from RKD's records, participants are kindly asked no
 
 ### Dev and test
 
-Each is a folder with `items.jsonl` (one item per line), `metadata.jsonl` (one page per line) and `images/` (the pages, JPEG, about 1000 pixels on the long side).
+Each is a folder with `items.jsonl` (one item per line), `metadata.jsonl` (one page per line) and `images/` (the pages, JPEG, about 1,000 pixels on the long side).
 
 <figure markdown="span">
   [![Two dev pages with their items: a historiated initial's description, with the page it is on and its box; a page with five small miniatures, two of them items, each with its own box](../assets/decorations-page.svg)](../assets/decorations-page.svg)
@@ -95,7 +95,7 @@ From both sources, the selection keeps decorations with an Iconclass code, of th
 
 Train therefore has no whole manuscripts and no bounding boxes: each image shows a decoration, not a page to search. You can use it to learn how descriptions match images of decorations.
 
-Many decorations are described in both sources. Each of them appears in train only once, from KB. Two descriptions were taken to refer to the same decoration if they have the same Iconclass codes, the same text and the same size (within 2 mm), and if their images share at least 30 matching points. A matching point is a small detail, e.g., the edge of a halo or a fold, found in both images at the same position relative to the other details. Two photos of the same decoration share hundreds of matching points; two different decorations, even of the same scene, share only a few. This way, 3,326 RKD records were matched to KB illuminations. For these, train keeps KB's line, adds RKD's Dutch title to it, and leaves out RKD's photos. Where the images did not confirm a match, both lines were kept.
+Many decorations are described in both sources. Each of them appears in train only once, from KB. Two descriptions were taken to refer to the same decoration if they have the same Iconclass codes, the same text and the same size (within 2 mm), and if their images share at least 30 matching points. A matching point is a small detail, e.g., the edge of a halo or a fold, found in both images at the same position relative to the other details. Two photos of the same decoration share hundreds of matching points; two different decorations, even of the same scene, share only a few. This way, 3,326 RKD records were matched to KB illuminations. For these, train keeps KB's line, adds RKD's Dutch title to it, and leaves out RKD's photos. Where the images did not confirm a match, both lines were kept. A manuscript in both sources is named once: where matched decorations tie RKD's record of a manuscript to KB's shelfmark, RKD's lines of that manuscript take the shelfmark most of them give.
 
 `metadata.jsonl` has one line per image, and the images are in `images/`. Each line has:
 
