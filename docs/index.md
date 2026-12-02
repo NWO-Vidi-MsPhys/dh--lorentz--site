@@ -50,7 +50,8 @@ heritage domain and with digital research infrastructures for the humanities.
 
 ## Where and when
 
-**Lorentz Center@lambda**, Niels Bohrweg 1, Leiden, on the 2nd floor of the Snellius building. Registration opens on
+**[Lorentz Center@lambda, Niels Bohrweg 1, Leiden](https://www.google.com/maps/place/Lorentz+Center+%40+Snellius/@52.1694869,4.4567378,17z)**,
+on the 2nd floor of the Snellius building. Registration opens on
 Monday 7 December at 9:30; the workshop closes on Friday 11 December at 14:45. How to get there, and the week's
 practical details, are on the [practical page](practical.md).
 

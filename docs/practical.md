@@ -6,8 +6,8 @@ services the workshop provides (GPU pods, OpenRouter, Dify). The Lorentz Center'
 
 ## Getting there
 
-**The address:** Lorentz Center@lambda, Niels Bohrweg 1, 2333 CA Leiden (Bio Science Park), on the 2nd floor of the
-Snellius building. For a navigation system, use Niels Bohrweg 4.
+**The address:** [Lorentz Center@lambda, Niels Bohrweg 1, 2333 CA Leiden](https://www.google.com/maps/place/Lorentz+Center+%40+Snellius/@52.1694869,4.4567378,17z)
+(Bio Science Park), on the 2nd floor of the Snellius building. For a navigation system, use Niels Bohrweg 4.
 
 **By train:** a direct train runs every 15 minutes from Schiphol Airport to Leiden Centraal. From the station:
 
