@@ -43,8 +43,8 @@ Besides the page's image, each page comes with automatically identified written 
 Each split is a folder with `metadata.jsonl` (one page per line) and `images/` (the page images, JPEG, at most 2500 pixels high, upright). Coordinates are in the page image's pixels, as `[x, y]` points; a box is `[x, y, width, height]`.
 
 <figure markdown="span">
-  [![A page with its written lines, and a colophon's boxes: one box, or a box for each part over two columns](../assets/colophons-page.svg)](../assets/colophons-page.svg)
-  <figcaption>A page with its written lines, and a colophon's boxes: one box, or a box for each part over two columns</figcaption>
+  [![Two train pages with their data: a colophon's box and its coordinates; a colophon over two columns, with a box for each part](../assets/colophons-page.svg)](../assets/colophons-page.svg)
+  <figcaption>Basel, Universitätsbibliothek, A I 32, f. 137v (e-codices, CC0 1.0); Praha, Národní knihovna České republiky, V G 1, f. 272r (Manuscriptorium). Lines, boxes and coordinates as the train split gives them.</figcaption>
 </figure>
 
 A page:

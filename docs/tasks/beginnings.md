@@ -59,8 +59,8 @@ Since the data was prepared from the information in the [PASSIM database](https:
 Each split is a folder with `metadata.jsonl` (one page per line) and `images/` (the page images, JPEG, upright). Coordinates are in the page image's pixels, as `[x, y]` points; a box is `[x, y, width, height]`.
 
 <figure markdown="span">
-  [![A page with two beginnings, a gospel reading and the homily on it: each a box holding its heading and its first lines, and a point inside it](../assets/beginnings-page.svg)](../assets/beginnings-page.svg)
-  <figcaption>A page with two beginnings, a gospel reading and the homily on it: each a box holding its heading and its first lines, and a point inside it</figcaption>
+  [![A train page with its data: a gospel reading with its section title, and the homily on it with its rubric, each a box over its first lines, with a submission's point in each](../assets/beginnings-page.svg)](../assets/beginnings-page.svg)
+  <figcaption>Basel, Universitätsbibliothek, B IV 26, f. 112v (e-codices, CC0 1.0). Lines and boxes as the train split gives them; the points show where a submission's could fall.</figcaption>
 </figure>
 
 A page:
