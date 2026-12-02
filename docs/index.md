@@ -21,46 +21,50 @@ heritage domain and with digital research infrastructures for the humanities.
 
 <div class="grid cards" markdown>
 
--   **[The programme](programme.md)**
+-   **[Programme](programme.md)**
 
     Monday's introductions, three days of hackathon, Friday's results.
 
--   **[The tasks](tasks/colophons.md)**
+-   **[Tasks](tasks/colophons.md)**
 
-    Three shared tasks, each with its data, its metric and a baseline to beat.
+    Three shared tasks with datasets and performance metrics.
 
--   **[The data and the toolkit](practical.md#the-data)**
+-   **[Data and toolkit](practical.md#the-data)**
 
-    One folder per task on SURFdrive; a Python toolkit that loads, draws, scores and submits.
+    A shared folder on SURFdrive; a Python module for loading and manipulating the data as well as for evaluation.
 
--   **[The leaderboard](leaderboard.md)**
+-   **[Leaderboard](leaderboard.md)**
 
-    Submissions are open until Friday 11 December 2026, 23:59 CET.
+    Comparison between the tested methods.
 
 </div>
 
-## The tasks
+## Tasks
 
-- **[Find the colophons](tasks/colophons.md):** on pages of medieval manuscripts, find the scribes' notes that say
-  who wrote the book, when, where or for whom.
-- **[Find where texts begin, and identify them](tasks/beginnings.md):** point at where each text begins on a page,
-  and link it to its record in an inventory of known texts.
-- **[Find the described decorations](tasks/decorations.md):** given the description of a miniature or a decorated
-  initial and a manuscript's reproduction, find its page and its place on the page.
+- **[Find the colophons](tasks/colophons.md):** detecting the notes that may identify the scribes or the context
+in which the book was produced.
+- **[Find where texts begin, and identify them](tasks/beginnings.md):** describing the content of a manuscript and identifying texts 
+appearing in them.
+- **[Find the described decorations](tasks/decorations.md):** finding decorative elements in medieval manuscripts by their descriptions.
 
 ## Where and when
 
 **[Lorentz Center@lambda, Niels Bohrweg 1, Leiden](https://www.google.com/maps/place/Lorentz+Center+%40+Snellius/@52.1694869,4.4567378,17z)**,
 on the 2nd floor of the Snellius building. Registration opens on
-Monday 7 December at 9:30; the workshop closes on Friday 11 December at 14:45. How to get there, and the week's
-practical details, are on the [practical page](practical.md).
+Monday 7 December at 9:30. The workshop closes in the afternoon on Friday 11 December at 14:45. 
+On how to get to the venue and other practical details see [practical page](practical.md).
 
-## The organisers
+## Organisers
 
-Shari Boodts (Radboud University), Giulia Biagioni (TNO), Henk van den Heuvel (Radboud University), Celis Tittse
-(Radboud University), Irene van Renswoude, Mariken Teeuwen and Gleb Schmidt (Radboud University).
+* Shari Boodts (Radboud University)
+* Giulia Biagioni (TNO)
+* Henk van den Heuvel (Radboud University)
+* Celis Tittse (Radboud University)
+* Irene van Renswoude
+* Mariken Teeuwen
+* Gleb Schmidt (Radboud University).
 
 ## Contact
 
-The Lorentz Center's workshop coordinator: **Marieke Brock**,
+Lorentz Center's workshop coordinator: **Marieke Brock**,
 [brock@lorentzcenter.nl](mailto:brock@lorentzcenter.nl), [+31 71 527 5583](tel:+31715275583).
