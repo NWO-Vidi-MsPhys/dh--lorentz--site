@@ -92,6 +92,17 @@ class Figure(unittest.TestCase):
             out = copy_page.insert_figure(lines, "FIGURE")
         self.assertEqual(out, ["## The data", "", "Folders.", "", "FIGURE", "", "## Loading", "Code."])
 
+    def test_figure_at_the_end_of_a_section_called_data(self):
+        lines = ["## Data", "", "Folders.", "", "## Loading", "Code."]
+        with self.assertLogs("copy_page", "WARNING"):
+            out = copy_page.insert_figure(lines, "FIGURE")
+        self.assertEqual(out, ["## Data", "", "Folders.", "", "FIGURE", "", "## Loading", "Code."])
+
+    def test_figure_before_another_line(self):
+        lines = ["## Data", "", "An item:", "- `id`", "", "A page:", "- `id`"]
+        out = copy_page.insert_figure(lines, "FIGURE", "An item:")
+        self.assertEqual(out, ["## Data", "", "FIGURE", "", "An item:", "- `id`", "", "A page:", "- `id`"])
+
     def test_no_place_for_the_figure(self):
         with self.assertRaises(ValueError):
             copy_page.insert_figure(["# Title", "Text."], "FIGURE")
@@ -140,6 +151,21 @@ class Main(unittest.TestCase):
             page = target.read_text()
             self.assertIn("![A page](../assets/page.svg)", page)
             self.assertIn("NOTE", page)
+
+    def test_puts_the_figure_before_the_line_asked_for(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "assets").mkdir()
+            (root / "assets" / "page.svg").write_text("<svg/>")
+            (root / "README.md").write_text(README)
+            target = root / "things.md"
+            code = copy_page.main([
+                str(root / "README.md"), str(target), "--figure", "assets/page.svg", "--figure-alt", "A page",
+                "--figure-before", "Each split", "--docs", str(root),
+            ])
+            self.assertEqual(code, 0)
+            lines = target.read_text().splitlines()
+            self.assertEqual(lines.index("Each split is a folder."), lines.index("</figure>") + 2)
 
     def test_refuses_a_missing_figure(self):
         with tempfile.TemporaryDirectory() as folder:

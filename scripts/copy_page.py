@@ -1,8 +1,9 @@
-"""Copy a Markdown file written elsewhere (a task's README, say) into one of the site's pages.
+"""Copy a Markdown file written elsewhere (e.g., a task's README) into one of the site's pages.
 
-The page gets the file's text, with a note after its title and, optionally, a drawing in its "The data" section.
-Lists are made valid for Python-Markdown, which MkDocs uses: it needs a blank line before a list, and nested items
-indented by four spaces where GitHub accepts two.
+The page gets the file's text, with a note after its title and, optionally, a drawing in its data section, before
+the line that starts describing a page (or another line, with --figure-before). Lists are made valid for
+Python-Markdown, which MkDocs uses: it needs a blank line before a list, and nested items indented by four spaces
+where GitHub accepts two.
 
     python scripts/copy_page.py <task folder>/README.md docs/tasks/colophons.md \
         --note scripts/page_notes/colophons.md \
@@ -21,7 +22,7 @@ LIST_ITEM = re.compile(r"^( *)([-*+]|\d+[.)]) ")
 FENCE = re.compile(r"^ *(```|~~~)")
 CODE_SPAN = re.compile(r"`[^`]*`")
 FIGURE_ANCHOR = "A page:"
-DATA_SECTION = "## The data"
+DATA_SECTIONS = ("## Data", "## The data")
 
 
 def fix_lists(lines: list[str]) -> list[str]:
@@ -84,17 +85,18 @@ def insert_note(lines: list[str], note: str) -> list[str]:
     return block[1:] + [""] + lines
 
 
-def insert_figure(lines: list[str], figure: str) -> list[str]:
-    """The figure before the line that starts describing a page, or at the end of "The data"."""
+def insert_figure(lines: list[str], figure: str, anchor: str = FIGURE_ANCHOR) -> list[str]:
+    """The figure before the first line that starts with anchor, or at the end of the data section ("## Data" or
+    "## The data")."""
     block = [figure, ""]
     for i, line in enumerate(lines):
-        if line.startswith(FIGURE_ANCHOR):
+        if line.startswith(anchor):
             return lines[:i] + block + lines[i:]
-    start = next((i for i, line in enumerate(lines) if line.strip() == DATA_SECTION), None)
+    start = next((i for i, line in enumerate(lines) if line.strip() in DATA_SECTIONS), None)
     if start is None:
-        raise ValueError(f'no line starting with "{FIGURE_ANCHOR}" and no "{DATA_SECTION}" section for the figure')
+        raise ValueError(f'no line starting with "{anchor}" and no data section for the figure')
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-    log.warning('no line starting with "%s": the figure goes at the end of "%s"', FIGURE_ANCHOR, DATA_SECTION)
+    log.warning('no line starting with "%s": the figure goes at the end of "%s"', anchor, lines[start].strip())
     while end > start + 1 and not lines[end - 1].strip():
         end -= 1
     rest = lines[end:]
@@ -108,11 +110,12 @@ def figure_markdown(path: str, alt: str, caption: str | None = None) -> str:
     return f'<figure markdown="span">\n  [![{alt}]({path})]({path})\n  <figcaption>{caption}</figcaption>\n</figure>'
 
 
-def copy_page(text: str, note: str | None = None, figure: str | None = None) -> str:
+def copy_page(text: str, note: str | None = None, figure: str | None = None,
+              figure_before: str = FIGURE_ANCHOR) -> str:
     """The page's Markdown from the copied file's text."""
     lines = unescape_table_code(fix_lists(text.splitlines()))
     if figure:
-        lines = insert_figure(lines, figure)
+        lines = insert_figure(lines, figure, figure_before)
     if note:
         lines = insert_note(lines, note)
     return "\n".join(lines).rstrip("\n") + "\n"
@@ -132,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--figure", help="an image under docs/, e.g. assets/colophons-page.svg")
     parser.add_argument("--figure-alt", default="", help="the image's description, for those who can't see it")
     parser.add_argument("--figure-caption", help="the caption under the image (default: its description)")
+    parser.add_argument("--figure-before", default=FIGURE_ANCHOR,
+                        help=f'the image goes before the first line starting with this (default: "{FIGURE_ANCHOR}")')
     parser.add_argument("--docs", type=Path, default=Path("docs"), help="the pages' folder (default: docs)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -144,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
         path = relative_to_page(args.figure, args.target, args.docs)
         figure = figure_markdown(path, args.figure_alt, args.figure_caption)
     try:
-        page = copy_page(args.source.read_text(encoding="utf-8"), note, figure)
+        page = copy_page(args.source.read_text(encoding="utf-8"), note, figure, args.figure_before)
     except ValueError as error:
         log.error("%s: %s", args.source.name, error)
         return 1
