@@ -16,8 +16,8 @@ services the workshop provides (GPU pods, OpenRouter, Dify). The Lorentz Center'
 - **by bus:** to the stops Bio Science Park-Oost / Plesmanlaan, Wassenaarseweg/Corpus or Niels Bohrweg. Plan the
   journey with [9292](https://9292.nl/en).
 
-**By car:** the parking lot needs registering in advance: write to the Lorentz Center's workshop coordinator (listed
-on the [workshop's page](https://www.lorentzcenter.nl/universal-access-to-medieval-manuscripts.html)) by 3 December.
+**By car:** the parking lot needs registering in advance: write to the Lorentz Center's workshop coordinator,
+Marieke Brock ([brock@lorentzcenter.nl](mailto:brock@lorentzcenter.nl)), by 3 December.
 
 **By bike:** you can rent a bicycle at the Lorentz Center, €5 per person per day, **in cash only** (there are cash
 machines at the airport and near the station).

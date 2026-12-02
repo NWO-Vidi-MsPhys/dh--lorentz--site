@@ -62,6 +62,5 @@ Shari Boodts (Radboud University), Giulia Biagioni (TNO), Henk van den Heuvel (R
 
 ## Contact
 
-Questions about the tasks, the data or the services: [gleb.schmidt@ru.nl](mailto:gleb.schmidt@ru.nl). Questions about
-the venue, travel and the hotel go to the Lorentz Center's workshop coordinator, listed on the
-[workshop's page](https://www.lorentzcenter.nl/universal-access-to-medieval-manuscripts.html).
+The Lorentz Center's workshop coordinator: **Marieke Brock**,
+[brock@lorentzcenter.nl](mailto:brock@lorentzcenter.nl), [+31 71 527 5583](tel:+31715275583).
