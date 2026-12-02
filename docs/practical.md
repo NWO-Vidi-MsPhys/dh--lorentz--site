@@ -82,8 +82,8 @@ For how to create a key, connect to the container, use your IDE for remote devel
 ## OpenRouter
 
 [OpenRouter](https://openrouter.ai) gives access to many language models, commercial and open, through one API. Each
-team gets **an API key of its own, with a spending cap**, to use language models in its pipelines or in Dify. The
-organisers send it to the team privately.
+team gets **an API key of its own, with a spending cap**, to use language models in its pipelines or in Dify, until
+the end of the workshop. The organisers send it to the team privately.
 
 !!! danger "Keep the key to your team"
     Don't commit it, paste it into a notebook you share, or post it anywhere: whoever has the key spends the team's

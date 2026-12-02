@@ -1,8 +1,6 @@
 # GPU pod
 
-!!! info "For the teams that asked for a GPU pod"
-    How a pod is given out, and when, is on the [practical page](practical.md#gpu). The organisers send each
-    team its pod's address; nothing of it goes on this site.
+!!! info "To review before the workshop"
 
 Each team that asks gets a GPU machine of its own for the workshop's practical days: an NVIDIA RTX PRO 6000 with 96 GB of GPU memory, 31 CPUs and 188 GB of memory. You log in as `root`, over SSH. The organisers can log in too.
 
