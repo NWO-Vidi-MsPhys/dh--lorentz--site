@@ -8,13 +8,13 @@ repo_name: dh--lorentz--site
 edit_uri: ""
 
 nav:
-  - Home: index.md
+  - Workshop: index.md
   - Programme: programme.md
-  - Tasks:
+  - Hackathon:
       - Find the colophons: tasks/colophons.md
       - Find where texts begin: tasks/beginnings.md
       - Find the described decorations: tasks/decorations.md
-  - Leaderboard: leaderboard.md
+      - Leaderboard: leaderboard.md
   - Practical information:
       - The week, the data and the services: practical.md
       - Your team's GPU pod: gpu-pod.md
