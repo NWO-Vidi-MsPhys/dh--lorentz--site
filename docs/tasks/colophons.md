@@ -49,7 +49,7 @@ Each split is a folder with `metadata.jsonl` (one page per line) and `images/` (
 
 A page:
 
-- `id`: the page's number in the task, which submissions use; `file_name`: its image, `images/<id>.jpg`; `width`, `height`; `manuscript`: its manuscript's number (`m0001`, …), the same for every page of a manuscript, to group pages (to validate across manuscripts, say) without naming them.
+- `id`: the page's number in the task, which submissions use; `file_name`: its image, `images/<id>.jpg`; `width`, `height`; `manuscript`: its manuscript's number (`m0001`, …), the same for every page of a manuscript, to group pages (e.g., to validate across manuscripts) without naming them.
 - `lines`: the page's lines in a geometric reading order, as Kraken detected and transcribed them using the CATMuS Medieval model; they are not corrected. Each line has `text`, `baseline` and `polygon` (points), `confidence`.
 - `colophons` (train and dev only): the colophons on the page, top to bottom, all checked by hand. Each colophon has:
     - `boxes`: where it is, drawn by hand: one box, or one for each part when it runs over columns;
