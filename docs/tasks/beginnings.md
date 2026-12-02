@@ -8,7 +8,8 @@
     The task's description, as its `README.md` gives it in the task's folder.
     **The data:** the folder `beginnings` on [SURFdrive](https://surfdrive.surf.nl/s/YFdPW5raGABtNyg); the files this
     description names (`metadata.jsonl`, `inventory.jsonl`, `sample_submission.json`, `checksums.tsv`) come with it.
-    **The toolkit:** [its README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit) says how to install it.
+    **The toolkit** loads the data, draws the pages, runs the baselines and scores:
+    [its README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit#task-beginnings).
     **Submissions** go to the [leaderboard](../leaderboard.md), until Friday 11 December 2026, 23:59 CET.
 
 Version 2026-12-02.
@@ -19,7 +20,7 @@ Recent advances in automatic text recognition make it possible to retrieve immen
 
 The task models a situation we consider typical of cataloguing work: one needs not merely to transcribe a digital reproduction but to extract structured information from it, such as the contents of the manuscript. Moreover, a bare list of the works a codex witnesses is often insufficient. Newly extracted information remains difficult to manage unless it is linked to existing external knowledge or labelled as potentially new. It should also be traceable back to the digital surrogate, so that cataloguers can control the quality of the automated steps. The task described below addresses these issues.
 
-## The task
+## Task
 
 Each image is a page of a medieval Latin manuscript, from the 7th to the 13th century. On most pages one text or more begins: a sermon, a homily, a gospel reading, a saint's life, etc.
 
@@ -44,7 +45,7 @@ A gospel reading, with the (section) title before it, is a beginning of its own;
 
 Structural units within texts, such as parts, chapters and sections, could also be considered beginnings, but they are out of the scope of this task. Headings of series of texts, lists of chapters, running titles and marginal notes are not beginnings either.
 
-## The data
+## Data
 
 | Split | Pages | Beginnings | In the inventory | Gospel readings | Pages where nothing begins | Manuscripts |
 |---|---|---|---|---|---|---|
@@ -71,16 +72,29 @@ A page:
     - `boxes`: where it is, drawn by hand: one box, or one in each column when it runs over two;
     - `lines`: the 0-based positions, in the page's `lines`, of the lines at least 65% of whose polygon lies inside its boxes. They are found automatically: they show what the boxes hold, not where the beginning ends. The beginning need not fill them all, nor do they fit the boxes exactly;
     - `lines_text`: those lines' text, joined by line breaks: the beginning as the page's automatic transcription has it, graphemic and uncorrected; whole lines, so it can hold text on either side of the beginning;
-    - `records`: the ids of its text's records in the inventory: usually one, several when the inventory holds texts that open alike and can't be told apart by their beginning; empty when its text is not in the inventory (a gospel reading, or a text the catalogue doesn't identify);
-    - `catalogue_record`: how the PASSIM catalogue describes this text in this manuscript: its `section_title`, `rubric` and `incipit`, the manuscript's own words, normalized (lower case, `u` for `v`), and its `attributed_author`, the author the manuscript attributes it to, under the catalogue's standard name (the manuscript's spelling, if any, is in the rubric); each empty where the catalogue gives none; `null` for a beginning the catalogue doesn't list. The inventory's records, by contrast, describe the text in general: their `author` is who wrote it as far as is known, often not the author the manuscript names; their `incipit` may differ from this manuscript's; and they hold no rubric or section title.
+    - `records`: the ids of its text's records in the inventory: usually one, several when the inventory holds texts that open alike and cannot be told apart by their beginning; empty when its text is not in the inventory (a gospel reading, or a text the catalogue does not identify);
+    - `catalogue_record`: how the PASSIM catalogue describes this text in this manuscript: its `section_title`, `rubric` and `incipit`, the manuscript's own words, normalized (lower case, `u` for `v`), and its `attributed_author`, the author the manuscript attributes it to, under the catalogue's standard name (the manuscript's spelling, if any, is in the rubric); each empty where the catalogue gives none; `null` for a beginning the catalogue does not list. The inventory's records, by contrast, describe the text in general: their `author` is who wrote it as far as is known, often not the author the manuscript names; their `incipit` may differ from this manuscript's; and they hold no rubric or section title.
 
 A beginning's box, as a rule, contains its heading and runs down at least to the first line of its text; train and dev give many examples. On test, any point inside a beginning's boxes or on one of its lines finds it. Answers are points, not regions, because the lower limit of an incipit can rarely be defined graphically.
 
-## The inventory
+## Inventory of texts
 
-`inventory.jsonl` holds 5016 records of the PASSIM catalogue's authority files, the texts you link against: the catalogue's approved files with an incipit, kept so that, as far as possible, no two of them open alike. Each record: `id` (what submissions name), `author`, `incipit`, `explicit`, the file's codes in Gryson's repertory (`gryson`), the Clavis Patrum Latinorum (`cpl`) and others (`other`), and `editions`: the editions PASSIM gives for the text, each its reference (`edition`) and `pages`; empty when it gives none. Most texts in test aren't in train: linking them means finding them in the inventory.
+`inventory.jsonl` holds 5016 records of the PASSIM catalogue's authority files, the texts you link against: the catalogue's approved files with an incipit, kept so that, as far as possible, no two of them open alike. Each record: `id` (what submissions name), `author`, `incipit`, `explicit`, the file's codes in Gryson's repertory (`gryson`), the Clavis Patrum Latinorum (`cpl`) and others (`other`), and `editions`: the editions PASSIM gives for the text, each its reference (`edition`) and `pages`; empty when it gives none. Most texts in test are not in train: linking them means finding them in the inventory.
 
-## Loading
+## Getting the data
+
+The data is on SURFdrive, in the workshop's folder, which opens without an account from the link the organisers sent. In a browser: open the link, then the folder `beginnings`, and download `beginnings.zip`. Unzipped, it gives the folder `beginnings`, with the splits `train`, `dev` and `test`, and the inventory.
+
+On the command line, or in a notebook with `!` before each line (e.g., in Colab), with the folder's link in place of `LINK`:
+
+```
+wget -O beginnings.zip "LINK/download?path=%2Fbeginnings&files=beginnings.zip"
+unzip -q beginnings.zip
+```
+
+Without `wget` (e.g., on macOS): `curl -L -o beginnings.zip "LINK/download?path=%2Fbeginnings&files=beginnings.zip"`.
+
+## Loading the data
 
 With plain Python:
 
@@ -100,6 +114,15 @@ data = {
 }
 ```
 
+## Baselines
+
+Two simple baselines illustrate the task and give a floor to beat. Neither requires training: both rely only on the automatically identified lines and their transcriptions.
+
+- **Rubrics.** Beginnings are often announced by a rubric with formulaic words, which the baseline looks for in the lines' transcriptions, once the abbreviation marks are resolved into plain letters (e.g., `ſ` as _s_, `ꝑ` as _p_, `⁊` as _et_): _incipit_, _omelia_, _homilia_, _sermo_, _lectio_, _tractatus_, _epistola_, _prologus_, _vita_ and _passio_. It proposes a point at the start of each run of consecutive lines containing one of these words, without a link.
+- **Incipits.** The baseline compares the opening of each line, read together with the next one, with the incipits of the inventory's records, by the character trigrams they share, once the abbreviation marks are resolved as above. Where a line opens as an incipit does, at a similarity chosen on dev, it proposes a point at the start of that line, or of the line above when that one contains one of the rubric words, linked to the three most similar records.
+
+Both are implemented in the [workshop's toolkit](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit). Their scores on test are on the leaderboard, under the team "baselines".
+
 ## Submissions
 
 One JSON file for the test pages, by their `id`: `{id: [{"point": [x, y], "records": [id, ...]}, ...]}`, a point for each beginning, in the page image's pixels, with up to three inventory ids, best first, or none (`[]`) for a text not in the inventory.
@@ -107,15 +130,13 @@ One JSON file for the test pages, by their `id`: `{id: [{"point": [x, y], "recor
 How it is scored:
 
 - Beginnings: a point finds a beginning when it lies inside one of its boxes or on the polygon of one of its lines, or within 1% of the page's height of them. Each point is matched to at most one beginning and each beginning to at most one point, so that as many beginnings as possible are found; where a gospel reading's boxes and its homily's overlap, a point inside both finds whichever of them the matching scores best. F1 over all beginnings: a point that finds none (e.g., on a page where nothing begins) lowers precision; a beginning no point finds lowers recall.
-- Links: the first id given with a point is its link, for the beginning that point finds. It is right when that beginning's text is in the inventory and the id is one of its `records`. F1: precision over the links given (a link whose point finds no beginning, or finds one whose text the inventory doesn't hold, or names the wrong record, lowers it), recall over the beginnings whose text is in the inventory. Recall with all three ids counted is reported beside it.
+- Links: the first id given with a point is its link, for the beginning that point finds. It is right when that beginning's text is in the inventory and the id is one of its `records`. F1: precision over the links given (a link whose point finds no beginning, or finds one whose text the inventory does not hold, or names the wrong record, lowers it), recall over the beginnings whose text is in the inventory. Recall with all three ids counted is reported beside it.
 
 `sample_submission.json` gives every test page one point, at the start of its first line, linked to the record most frequent in train: valid, and a floor to beat. The workshop's toolkit scores submissions and sends them to the leaderboard.
 
 ## Sources
 
-The texts' beginnings and the inventory come from PASSIM, the catalogue of patristic sermons in Latin manuscripts (https://passim.rich.ru.nl). How to cite it: to be added.
-
-The lines were found and read automatically: the layout with medieval-yolov11x, the text with the CATMuS Medieval model (1.6.0) in Kraken, the models the CoMMA corpus was made with.
+The texts' beginnings and the inventory come from the [PASSIM database](https://passim.rich.ru.nl), a research tool for patristic homiletics and its medieval transmission. Its data was collected within the project "Patristic Sermons in the Middle Ages" (PASSIM, 1 January 2019 – 30 June 2024), funded by the ERC (grant 802210), PI Dr. Shari Boodts.
 
 The images come from these libraries' digital collections, under their terms:
 
@@ -123,11 +144,8 @@ The images come from these libraries' digital collections, under their terms:
 - Durham Priory Library Project, Durham University and Durham Cathedral: CC BY-NC-ND 4.0
 - Herzog August Bibliothek Wolfenbüttel: CC BY-SA 3.0 DE
 - München, Bayerische Staatsbibliothek: Public Domain Mark 1.0
-- Universitätsbibliothek Würzburg (Franconica), rights holder: no licence stated
+- Universitätsbibliothek Würzburg (Franconica): no terms stated
 - Ville de Toulouse, Établissement de conservation-Rosalis, Ms. 1161: reuse with this credit
-- e-codices, Virtual Manuscript Library of Switzerland: CC BY-NC 4.0
-- e-codices, Virtual Manuscript Library of Switzerland: CC0 1.0
-
-They're shared for the workshop only: please use them there, and don't pass them on.
+- e-codices, Virtual Manuscript Library of Switzerland: CC BY-NC 4.0 or CC0 1.0, by manuscript
 
 `checksums.tsv` gives every file's size and SHA-256.

@@ -3,5 +3,5 @@
     **The data:** the folder `colophons` on [SURFdrive](https://surfdrive.surf.nl/s/YFdPW5raGABtNyg); the files this
     description names (`metadata.jsonl`, `sample_submission.json`, `checksums.tsv`) come with it.
     **The toolkit** loads the data, draws the pages, runs the baselines and scores:
-    [its README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit#the-colophon-task).
+    [its README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit#task-colophons).
     **Submissions** go to the [leaderboard](../leaderboard.md), until Friday 11 December 2026, 23:59 CET.

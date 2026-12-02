@@ -27,8 +27,7 @@ writes `site/`, and fails on a broken link or a missing page.
 |---|---|---|
 | Workshop | `docs/index.md` | by hand |
 | Programme | `docs/programme.md` | by hand |
-| Hackathon | `docs/tasks/colophons.md`, `docs/tasks/beginnings.md` | copied from each task's `README.md` |
-| | `docs/tasks/decorations.md` | by hand, until the task's README exists |
+| Hackathon | `docs/tasks/colophons.md`, `docs/tasks/beginnings.md`, `docs/tasks/decorations.md` | copied from each task's `README.md` |
 | Hackathon: leaderboard | `docs/leaderboard.md` | by hand: the scoring service in a frame |
 | Practical information | `docs/practical.md` | by hand |
 | Your team's GPU pod | `docs/gpu-pod.md` | copied from the toolkit's guide for participants |
@@ -38,12 +37,14 @@ The navigation is in `mkdocs.yml`; the tasks' pages drawn with their data in `do
 ## Updating a copied page
 
 A task's README changes with its data. `scripts/copy_page.py` copies it into its page again: the README's text, the
-box from `scripts/page_notes/` after its title, and a page drawn with its data before the description of a page; it
-also makes the README's lists valid for MkDocs. With each task's folder at hand:
+box from `scripts/page_notes/` after its title, and pages drawn with their data before the description of a page (or
+of an item, with `--figure-before`); it also makes the README's lists valid for MkDocs. With each task's folder at
+hand:
 
 ```
-.venv/bin/python scripts/copy_page.py <colophons folder>/README.md docs/tasks/colophons.md --note scripts/page_notes/colophons.md --figure assets/colophons-page.svg --figure-alt "Two train pages with their data: a colophon's box and its coordinates; a colophon over two columns, with a box for each part" --figure-caption "Basel, Universitätsbibliothek, A I 32, f. 137v (e-codices, CC0 1.0); Praha, Národní knihovna České republiky, V G 1, f. 272r (Manuscriptorium). Lines, boxes and coordinates as the train split gives them."
+.venv/bin/python scripts/copy_page.py <colophons folder>/README.md docs/tasks/colophons.md --note scripts/page_notes/colophons.md --figure assets/colophons-page.svg --figure-alt "Two train pages with their data: a colophon's box and its coordinates; a colophon over two columns, with a box for each part" --figure-caption "Basel, Universitätsbibliothek, A I 32, f. 137v (e-codices, CC0 1.0); Praha, Národní knihovna České republiky, V G 1, f. 272r (Manuscriptorium, CC BY-NC 4.0). Lines, boxes and coordinates as the train split gives them."
 .venv/bin/python scripts/copy_page.py <beginnings folder>/README.md docs/tasks/beginnings.md --note scripts/page_notes/beginnings.md --figure assets/beginnings-page.svg --figure-alt "A train page with its data: a gospel reading with its section title, and the homily on it with its rubric, each a box over its first lines, with a submission's point in each" --figure-caption "Basel, Universitätsbibliothek, B IV 26, f. 112v (e-codices, CC0 1.0). Lines and boxes as the train split gives them; the points show where a submission's could fall."
+.venv/bin/python scripts/copy_page.py <decorations folder>/README.md docs/tasks/decorations.md --note scripts/page_notes/decorations.md --figure assets/decorations-page.svg --figure-before "An item:" --figure-alt "Two dev pages with their items: a historiated initial's description, with the page it is on and its box; a page with five small miniatures, two of them items, each with its own box" --figure-caption "Brussel, Koninklijke Bibliotheek van België, 21974, f. 58v (CC0 1.0); Den Haag, Huis van het boek, MMW 10 F 14, f. 91r (eCodicesNL, CC BY 4.0). Descriptions, pages and boxes as the dev split gives them."
 .venv/bin/python scripts/copy_page.py <pod guide>.md docs/gpu-pod.md --note scripts/page_notes/gpu-pod.md
 ```
 
