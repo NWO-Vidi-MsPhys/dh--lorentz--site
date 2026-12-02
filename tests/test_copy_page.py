@@ -101,6 +101,11 @@ class Figure(unittest.TestCase):
         self.assertIn("[![A page](../assets/page.svg)](../assets/page.svg)", markdown)
         self.assertIn("<figcaption>A page</figcaption>", markdown)
 
+    def test_figure_caption_apart_from_the_description(self):
+        markdown = copy_page.figure_markdown("page.svg", "A page", "Credits")
+        self.assertIn("![A page](page.svg)", markdown)
+        self.assertIn("<figcaption>Credits</figcaption>", markdown)
+
 
 class CopyPage(unittest.TestCase):
     def test_whole_readme(self):

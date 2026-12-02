@@ -101,9 +101,11 @@ def insert_figure(lines: list[str], figure: str) -> list[str]:
     return lines[:end] + ["", figure] + ([] if rest and not rest[0].strip() else [""]) + rest
 
 
-def figure_markdown(path: str, alt: str) -> str:
-    """A centred, captioned image that opens at full size, as Material renders it with md_in_html."""
-    return f'<figure markdown="span">\n  [![{alt}]({path})]({path})\n  <figcaption>{alt}</figcaption>\n</figure>'
+def figure_markdown(path: str, alt: str, caption: str | None = None) -> str:
+    """A centred, captioned image that opens at full size, as Material renders it with md_in_html. The caption is
+    the description unless given."""
+    caption = caption or alt
+    return f'<figure markdown="span">\n  [![{alt}]({path})]({path})\n  <figcaption>{caption}</figcaption>\n</figure>'
 
 
 def copy_page(text: str, note: str | None = None, figure: str | None = None) -> str:
@@ -128,7 +130,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("target", type=Path, help="the page to write, under docs/")
     parser.add_argument("--note", type=Path, help="a Markdown file to put after the title")
     parser.add_argument("--figure", help="an image under docs/, e.g. assets/colophons-page.svg")
-    parser.add_argument("--figure-alt", default="", help="the image's description, also its caption")
+    parser.add_argument("--figure-alt", default="", help="the image's description, for those who can't see it")
+    parser.add_argument("--figure-caption", help="the caption under the image (default: its description)")
     parser.add_argument("--docs", type=Path, default=Path("docs"), help="the pages' folder (default: docs)")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -138,7 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     note = args.note.read_text(encoding="utf-8") if args.note else None
     figure = None
     if args.figure:
-        figure = figure_markdown(relative_to_page(args.figure, args.target, args.docs), args.figure_alt)
+        path = relative_to_page(args.figure, args.target, args.docs)
+        figure = figure_markdown(path, args.figure_alt, args.figure_caption)
     try:
         page = copy_page(args.source.read_text(encoding="utf-8"), note, figure)
     except ValueError as error:
