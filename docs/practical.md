@@ -42,7 +42,7 @@ machines at the airport and near the station).
 - **Code of conduct:** please read the Lorentz Center's
   [code of conduct](https://www.lorentzcenter.nl/code-of-conduct.html) before the workshop.
 
-## The data
+## Data
 
 All the tasks' data is in one SURFdrive folder, a folder per task:
 **[the workshop's data on SURFdrive](https://surfdrive.surf.nl/s/YFdPW5raGABtNyg)**. Each task's folder has its
@@ -54,7 +54,7 @@ All the tasks' data is in one SURFdrive folder, a folder per task:
 
 On a team's GPU pod, the data is already there, in `/workspace/data`.
 
-## The toolkit
+## Toolkit
 
 A Python package that loads each task's data, draws its pages, runs simple baselines, scores predictions with the
 leaderboard's metric, and submits them. With Python 3.10 or newer:
@@ -67,19 +67,17 @@ In a notebook (e.g., in Colab), the same with `%pip install`. Its only dependenc
 already has. A task's notebook, in the toolkit's `notebooks/` folder, loads its data, runs the baselines, scores and submits them:
 `colophons.ipynb`, `beginnings.ipynb` and `decorations.ipynb`. The [toolkit's README](https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit) is the reference.
 
-## GPU pods
+## GPU
 
-A team that wants one gets a GPU machine of its own, on Runpod, for the hackathon: an NVIDIA RTX PRO 6000 with 96 GB
-of GPU memory, reached over SSH. The task's data and the toolkit are already on it.
+We encourage participants to check whether they can use computational capacities of their institutions. 
+However, if this is not possible, we can arrange, for each team and for the time of the workshop only, an access to a Runpod container with 
+an NVIDIA RTX PRO 6000 96 GB or a comparable GPU.
 
-- **To ask for one:** by **Monday 7 December in the evening**, send your team's name and each member's **public** SSH
-  key (the file ending in `.pub`) to [gleb.schmidt@ru.nl](mailto:gleb.schmidt@ru.nl).
-- **From Tuesday,** the organisers send each team its pod's address.
-- **On Friday 11 December at 17:00,** the pods are deleted, with everything on them: push your code and copy your
-  results out before.
+- **Requesting GPU** can be done on the first day of the workshop. Only one container per team can be created. 
+All the team members willing to access the container should send their **public** SSH keys to [gleb.schmidt@ru.nl](mailto:gleb.schmidt@ru.nl).
+- **All containers will be deleted right after the workshop**, all unsaved code or data will be irrecoverably deleted. 
 
-Making a key, connecting (from a terminal, VS Code or PyCharm), where things are, Python, long jobs and what to do
-when something goes wrong: **[your team's GPU pod](gpu-pod.md)**.
+For how to create a key, connect to the container, use your IDE for remote development, and troubleshooting, see **[your team's GPU pod](gpu-pod.md)**. 
 
 ## OpenRouter
 

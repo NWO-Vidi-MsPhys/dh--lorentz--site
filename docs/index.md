@@ -29,9 +29,9 @@ heritage domain and with digital research infrastructures for the humanities.
 
     Three shared tasks with datasets and performance metrics.
 
--   **[Data and toolkit](practical.md#the-data)**
+-   **[Data and toolkit](practical.md#data)**
 
-    A shared folder on SURFdrive; a Python module for loading and manipulating the data as well as for evaluation.
+    A shared folder on SURFdrive. A Python module for loading the data and method evaluation.
 
 -   **[Leaderboard](leaderboard.md)**
 
