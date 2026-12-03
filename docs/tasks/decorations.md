@@ -2,7 +2,7 @@
 
 !!! info "To review before the workshop"
 
-Version 2026-12-02.
+Version 2026-12-03.
 
 ## Context
 
@@ -19,7 +19,7 @@ For each data point, provide:
 - the page of the manuscript that contains the described decoration;
 - a bounding box on the identified page that surrounds the described decoration (`[x, y, width, height]`, in the page image's pixels).
 
-The task focuses on two scenes. The decorations were selected by RKD, and nearly all show the Annunciation (Iconclass `73A5`) or the Crucifixion (`73D6`): in dev, 6 Annunciations and 10 Crucifixions of 16 items; in test, 39 Annunciations and 54 Crucifixions of 96 items, and 3 items in all show another subject. Train covers every subject: among its 12,087 images, 193 show the Annunciation and 219 the Crucifixion; their codes select them. The other scenes in a manuscript are what the right page has to be told apart from.
+The task focuses on two scenes. The decorations were selected by RKD, and nearly all show the Annunciation (Iconclass `73A5`) or the Crucifixion (`73D6`): in dev, 6 Annunciations and 10 Crucifixions of 16 items; in test, 39 Annunciations and 54 Crucifixions of 96 items, and 3 items in all show another subject. Train covers every subject: among its 10,067 images, 174 show the Annunciation and 204 the Crucifixion; their codes select them. The other scenes in a manuscript are what the right page has to be told apart from.
 
 ## Scoring criteria
 
@@ -34,7 +34,7 @@ The painted image with its frame; for a historiated initial, the initial. Border
 
 | Split | Items | Manuscripts | Pages |
 |---|---|---|---|
-| `train` | 12,087 images | 473 | 2,168 photos of whole pages |
+| `train` | 10,067 images | 443 | 2,168 photos of whole pages |
 | `dev` | 16 | 7 | 1,565 |
 | `test` | 96 | 58 | 17,611 |
 
@@ -58,14 +58,14 @@ An item:
 - `description`: the decoration as RKD's record describes it:
     - `title`: in Dutch (`nl`) and English (`en`); about one in five has the English only, its Dutch title empty;
     - `iconclass`: its subjects, each a `code` and its English `label` from iconclass.org (no label where iconclass.org does not know the code);
-    - `kind`: in Dutch and English, e.g., "full-page miniature", "historiated initial";
-    - `date`, as RKD gives it, e.g., "ca. 1475-1500";
-    - `dimensions`: its `height` and `width` in millimetres, where RKD gives them;
+    - `kind`: in Dutch and English, e.g., "full-page miniature", "historiated initial", with its `iri`, the kind's term in RKD's thesaurus;
+    - `date`, as RKD gives it, e.g., "ca. 1475-1500", with `begin` and `end`, the first and last year it allows;
+    - `dimensions`: the decoration's `height` and `width`, with their `unit` ("mm", millimetres), where RKD gives them;
     - `text`: the text it illustrates, e.g., "Hours of the Virgin";
-    - `artist`: as RKD names the painter, often "Anoniem" (anonymous);
+    - `artist`: a list of the painters, each with the `name` RKD gives, often "Anoniem" (anonymous), and the `iri` of RKD's record of the artist;
 - `context`: the manuscript as RKD describes it: its `title`, in Dutch (e.g., "Getijdenboek", a book of hours); its `codicology` (material, leaves, size, layout, script, language) and `decoration` (a summary of the manuscript's decoration), with every reference to a leaf replaced by `[…]`;
 - `rkd_photos`: RKD's own photos, `rkd_photos/<file>.jpg`, for 35 items (67 photos); empty for the others. Some show the decoration, some its page or the opening, and a few are small. They are an optional extra: the task is to find the decoration from its description. A run that uses them should say so in its description on the leaderboard;
-- in dev only, the answer: `page` (the page's `id`) and `box`; and `source`: where the decoration is, as RKD and the library give it: the manuscript's `place`, `collection`, `shelfmark` and IIIF `manifest`, and the page's `canvas`, its `image`, RKD's `folio` and RKD's `record`.
+- in dev only, the answer: `page` (the page's `id`) and `box`; and `source`: where the decoration is, as RKD and the library give it: the manuscript's `place` and `collection`, each with its IRI at RKD (`place_iri`, `collection_iri`), its `shelfmark` and IIIF `manifest`, and the page's `canvas`, its `image`, RKD's `folio` and RKD's `record`, the IRI of RKD's record of the decoration.
 
 A page:
 
@@ -79,20 +79,20 @@ A manuscript's pages are those of the library's reproduction, in its order: cove
 Unlike dev and test, train was not curated by hand. Dev and test were selected by RKD from the Byvanck database for the workshop. For each of their data points, the page was found in the IIIF manifest, and a bounding box was proposed automatically, from HORAE_Minit's detections of miniatures and initials where one fitted, then checked and corrected by hand. Train was compiled automatically from two sources:
 
 - the KB and Huis van het Boek dataset "Medieval Illuminated Manuscripts": 5,030 illuminations with KB's descriptions, each cropped to the illumination. For 2,168 of them, a photo of the whole page is included as well;
-- the rest of the Byvanck database: 7,057 photos of 5,171 decorations with RKD's descriptions. These are RKD's own photos, released under CC0. They show the decoration, its page or the whole opening, and many are in black and white. A decoration with several photos has one line per photo. Photos smaller than 400 pixels on the long side were left out.
+- the rest of the Byvanck database: 5,037 photos of 3,863 decorations with RKD's descriptions. These are RKD's own photos, released under CC0. They show the decoration, its page or the whole opening, and many are in black and white. A decoration with several photos has one line per photo. Photos smaller than 400 pixels on the long side were left out.
 
 From both sources, the selection keeps decorations with an Iconclass code, of the kinds found in dev and test, dated from about 1350 to 1550, from manuscripts that are not in dev or test.
 
 Train therefore has no whole manuscripts and no bounding boxes: each image shows a decoration, not a page to search. You can use it to learn how descriptions match images of decorations.
 
-Many decorations are described in both sources. Each of them appears in train only once, from KB. Two descriptions were taken to refer to the same decoration if they have the same Iconclass codes, the same text and the same size (within 2 mm), and if their images share at least 30 matching points. A matching point is a small detail, e.g., the edge of a halo or a fold, found in both images at the same position relative to the other details. Two photos of the same decoration share hundreds of matching points; two different decorations, even of the same scene, share only a few. This way, 3,326 RKD records were matched to KB illuminations. For these, train keeps KB's line, adds RKD's Dutch title to it, and leaves out RKD's photos. Where the images did not confirm a match, both lines were kept. A manuscript in both sources is named once: where matched decorations tie RKD's record of a manuscript to KB's shelfmark, RKD's lines of that manuscript take the shelfmark most of them give.
+Many decorations are described in both sources. Each of them appears in train only once, from KB. Two descriptions were taken to refer to the same decoration if they give the same shelfmark and folio (and, where a page has several decorations, the same Iconclass codes) or the same Iconclass codes, the same text and the same size (within 2 mm), and if their images share at least 30 matching points. A matching point is a small detail, e.g., the edge of a halo or a fold, found in both images at the same position relative to the other details. Two photos of the same decoration share hundreds of matching points; two different decorations, even of the same scene, share only a few. This way, 4,634 RKD records were matched to KB illuminations. For these, train keeps KB's line, adds RKD's Dutch title and years to it, and leaves out RKD's photos. Where the images did not confirm a match, both lines were kept. A manuscript in both sources is named once: RKD's lines of a manuscript that KB describes take KB's shelfmark.
 
 `metadata.jsonl` has one line per image, and the images are in `images/`. Each line has:
 
 - `id`: KB's id, or `RKD:<record>-<n>` for RKD's n-th photo of a record;
 - `file_name`: the image; `page_file_name`: the photo of the whole page, if KB has one, otherwise `null`;
-- `description`: the same fields as in dev and test, as far as the source provides them. KB's `title` is in English, with RKD's Dutch title added where RKD describes the same decoration; `artist` comes from KB only;
-- `manuscript`: KB's shelfmark, or the link to RKD's record of the manuscript; `folio` and `origin`: from KB only;
+- `description`: the same fields as in dev and test, as far as the source provides them. KB's `title` is in English, with RKD's Dutch title added where RKD describes the same decoration, and so are `begin` and `end`; the IRIs come from RKD only;
+- `manuscript`: KB's shelfmark, or the link to RKD's record of the manuscript; `folio`: as the source gives it; `origin`: from KB only;
 - `link`: the image at KB's resolver, or RKD's record;
 - `source`: `KB` or `RKD`.
 
