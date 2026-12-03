@@ -60,8 +60,8 @@ On how to get to the venue and other practical details see [practical page](prac
 * Giulia Biagioni (TNO)
 * Henk van den Heuvel (Radboud University)
 * Celis Tittse (Radboud University)
-* Irene van Renswoude
-* Mariken Teeuwen
+* Irene van Renswoude (University of Amsterdam — Huygens-KNAW)
+* Mariken Teeuwen (Leiden University — Huygens-KNAW)
 * Gleb Schmidt (Radboud University).
 
 ## Contact
