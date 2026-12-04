@@ -2,11 +2,15 @@
 
 !!! info "To review before the workshop"
 
-Version 2026-12-03.
+Version 2026-12-04.
 
 ## Context
 
-**TO BE WRITTEN**
+This challenge revolves around the illustrations in medieval manuscripts. These illustrations may vary in size between a full-page miniature and a small narrative element in the margin or integrated in an initial. Here, we aim to connect currently disconnected data repositories. The Byvanck database provides narrative descriptions of all miniatures in Dutch manuscripts but has relatively few images of the illustrations. These images are available through the libraries and museums that currently house the manuscripts in which the illustrations are found. Many manuscripts have already been fully digitised although some holding institutions have published only a selected number of (illustrated) pages.
+
+An automated process that connects the illustrations embedded in the digital facsimiles with the scholarly descriptions in the database would make the manuscripts more accessible to both cataloguers and scholars by bringing together scattered pieces of textual and visual information.
+
+The task models the identification of a described decoration in a Byvanck record with the matching page in the digital facsimile and, more specifically, the region of the folio that contains the illustration.
 
 ## Task
 
@@ -46,11 +50,6 @@ Since the data was prepared from RKD's records, participants are kindly asked no
 
 Each is a folder with `items.jsonl` (one item per line), `metadata.jsonl` (one page per line) and `images/` (the pages, JPEG, about 1,000 pixels on the long side).
 
-<figure markdown="span">
-  [![Two dev pages with their items: a historiated initial's description, with the page it is on and its box; a page with five small miniatures, two of them items, each with its own box](../assets/decorations-page.svg)](../assets/decorations-page.svg)
-  <figcaption>Brussel, Koninklijke Bibliotheek van België, 21974, f. 58v (CC0 1.0); Den Haag, Huis van het boek, MMW 10 F 14, f. 91r (eCodicesNL, CC BY 4.0). Descriptions, pages and boxes as the dev split gives them.</figcaption>
-</figure>
-
 An item:
 
 - `id`: the item's number in the task, which submissions use (`0001`, …);
@@ -66,6 +65,11 @@ An item:
 - `context`: the manuscript as RKD describes it: its `title`, in Dutch (e.g., "Getijdenboek", a book of hours); its `codicology` (material, leaves, size, layout, script, language) and `decoration` (a summary of the manuscript's decoration), with every reference to a leaf replaced by `[…]`;
 - `rkd_photos`: RKD's own photos, `rkd_photos/<file>.jpg`, for 35 items (67 photos); empty for the others. Some show the decoration, some its page or the opening, and a few are small. They are an optional extra: the task is to find the decoration from its description. A run that uses them should say so in its description on the leaderboard;
 - in dev only, the answer: `page` (the page's `id`) and `box`; and `source`: where the decoration is, as RKD and the library give it: the manuscript's `place` and `collection`, each with its IRI at RKD (`place_iri`, `collection_iri`), its `shelfmark` and IIIF `manifest`, and the page's `canvas`, its `image`, RKD's `folio` and RKD's `record`, the IRI of RKD's record of the decoration.
+
+<figure markdown="span">
+  [![](../assets/decorations-page.svg)](../assets/decorations-page.svg)
+  <figcaption></figcaption>
+</figure>
 
 A page:
 

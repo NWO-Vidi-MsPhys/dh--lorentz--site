@@ -2,22 +2,27 @@
 
 !!! info "To review before the workshop"
 
-Each team that asks gets a GPU machine of its own for the workshop's practical days: an NVIDIA RTX PRO 6000 with 96 GB of GPU memory, 31 CPUs and 188 GB of memory. You log in as `root`, over SSH. The organisers can log in too.
+Each team can request one _pod_, a dedicated container environment with a GPU, for the days of the hackathon. Exact specification may depend on availability at the moment but the default option we aim to provide is a pod with one NVIDIA RTX PRO 6000 with 96 GB of GPU memory, 31 CPUs and 188 GB of memory. Each team member who shares his or her public SSH key will be able to log in to the pod over SSH as `root`, over SSH. The organisers will also have full access to the pods.
 
-Every member logs in with their own key, all at the same time if you like, and all as `root`: you share the files, the processes and the GPU. Keep to your own folders in `/workspace` (e.g. `/workspace/anna`), name your tmux sessions, and set your git identity per repository (section 4).
+All member of one team who share their public key can log in at the same time. All will be logged in as `root`. They will all share the files, the processes, and the GPU. 
 
-Below, `HOST` and `PORT` stand for your pod's address and port, which the organisers send you as a line such as `ssh root@HOST -p PORT`.
+If a clear distinction between files, work, and processes of different members of a team is required, team members can:
+- keep folders of their own in `/workspace` creating subfolders that clearly identifying them (e.g. `/workspace/anna`);
+- name their tmux sessions;
+- set their git identity per repository (section 4).
 
-## 1. Before the workshop: your SSH key
+Below, `HOST` and `PORT` stand for the team's container address and port, which will be sent to by the organisers once the container is set up as a line like `ssh root@HOST -p PORT`.
 
-Every member who wants to log in sends a public SSH key.
+## 1. SSH key
 
-1. Look for one: `ls ~/.ssh/*.pub` (macOS, Linux, Windows PowerShell alike).
-2. None? Make one, pressing Enter to keep the defaults (a passphrase is wise):
-    ```
-    ssh-keygen -t ed25519
-    ```
-3. Send the organisers your team's name and the contents of `~/.ssh/id_ed25519.pub`: the file ending in `.pub`, never the one without it.
+An SSH key is required if you want to log in. Therefore, make sure that you have one. 
+1. Look for existing keys on the machine you are going to use: `ls ~/.ssh/*.pub` (macOS, Linux, Windows PowerShell).
+2. If you do not have a key, create one. For example, run  
+```
+ssh-keygen -t ed25519
+```
+pressing Enter to keep the defaults (using a passphrase is recommended). 
+3. Send the organisers your team's name and the contents of `~/.ssh/id_ed25519.pub`. **Make sure that you are sending the contents of the file ending with `.pub`! Never share the file without `.pub`.**
 
 ## 2. Connecting
 
@@ -33,24 +38,24 @@ Host workshop-gpu
     ForwardAgent yes
 ```
 
-Then `ssh workshop-gpu` is enough, and `workshop-gpu` works in `scp`, `rsync` and VS Code too. `ForwardAgent yes` lets the pod use your own key for GitHub (section 4). If you have several keys, add `IdentityFile ~/.ssh/id_ed25519`.
+Then `ssh workshop-gpu` is enough, and `workshop-gpu` works in `scp`, `rsync` and IDEs (e.g., VS Code or PyCharm) too. `ForwardAgent yes` lets the pod use your own key for GitHub (section 4). If you have several keys, add `IdentityFile ~/.ssh/id_ed25519`.
 
 **VS Code or Cursor:** install the "Remote - SSH" extension, run "Remote-SSH: Connect to Host…" from the command palette and pick `workshop-gpu`. Open the folder `/workspace`, install the Python and Jupyter extensions when VS Code offers them "in SSH: workshop-gpu", and choose `/usr/local/bin/python3` (or your own environment) as the interpreter. Notebooks then run on the pod's GPU.
 
-**PyCharm Professional:** Remote Development (JetBrains Gateway), SSH, with the host, the port and `root`. PyCharm Community has no remote development.
+**PyCharm Professional:** Remote Development (JetBrains Gateway), SSH with the shared  HOST, PORT and `root`. PyCharm Community has no remote development.
 
-## 3. Where things are
+## 3. Important locations
 
-| Path | What | Lasts |
-| --- | --- | --- |
-| `/workspace` | your work: 200 GB | as long as the pod exists, restarts included |
-| `/workspace/data/colophons` | the task's data: `train`, `dev`, `test` | as long as the pod exists |
-| `/workspace/.cache/huggingface` | models downloaded from Hugging Face | as long as the pod exists |
-| everything else (`/root`, `/tmp`, the system) | 50 GB, including what `pip` installs outside `/workspace` | wiped if the pod restarts |
+| Path                                          | What                                                                                                   | Lasts                                                    |
+|-----------------------------------------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+| `/workspace`                                  | your work: 200 GB                                                                                      | as long as the pod exists data is saved between restarts |
+| `/workspace/data/<task_name>`                 | the task's data: `train`, `dev`, `test`; use `colophons`, `beginnings` or `decorations` in place of `<task_name>` | preserved between restarts                               |
+| `/workspace/.cache/huggingface`               | models downloaded from Hugging Face                                                                    | preserved between restarts as long as the pod exists     |
+| everything else (`/root`, `/tmp`, the system) | 50 GB, including what `pip` installs outside `/workspace`                                              | not saved between restarts                               |
 
-`/workspace` may be network storage. For training that reads many images fast, copying the data to the local disk (for example `cp -r /workspace/data/colophons /root/`) can speed it up; that copy goes if the pod restarts.
+`/workspace` may be network storage. For training that requires reading many images fast, copying the data to the local disk (e.g., `cp -r /workspace/data/colophons /root/`) can speed it up but the copy will not survive a possible pod restart.
 
-## 4. Your code
+## 4. Adding your code
 
 **A public repository:**
 
@@ -67,16 +72,14 @@ git clone git@github.com:OWNER/REPO.git
 
 While you're connected this way, whoever is root on the pod (your team, the organisers) could use your key too; if that matters to you, use a token instead.
 
-**A private repository, with a token:** on GitHub, Settings, Developer settings, Fine-grained tokens: this repository only, Contents read and write, expiring after the workshop. Clone over HTTPS and give the token as the password. The organisers can read the pod's files, so store no token you'd mind them seeing, and revoke it after the workshop.
+**A private repository, with a token:** on GitHub, Settings, Developer settings, Fine-grained tokens with access to a specific repository only, Contents read and write. Consider setting an expiry date. Clone over HTTPS and provide the token as the password. The organisers can read the pod's files, so store no token that provide access to sensitive information. Consider revoking the token after the workshop.
 
-**Who you are in commits** (set it inside the repository when several members share the pod):
+**Signing commits** (set it inside the repository when several members share the pod):
 
 ```
 git config user.name "Your Name"
 git config user.email "you@example.org"
 ```
-
-Push often: the pod is deleted after the workshop.
 
 ## 5. Copying files
 
@@ -128,7 +131,7 @@ pip install torch
 pip install git+https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit
 ```
 
-**The task's notebook:** `git clone https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit /workspace/toolkit`, open `/workspace/toolkit/notebooks/colophons.ipynb` (in VS Code, for instance), and set `FOLDER = "/workspace/data/colophons"` in the cell that sets it.
+**The task's notebook:** `git clone https://github.com/NWO-Vidi-MsPhys/dh--lorentz--toolkit /workspace/toolkit`, open `/workspace/toolkit/notebooks/<task_name>.ipynb` (in VS Code connected to the pod, for instance), and set `FOLDER = "/workspace/data/<task_name>"` in the cell that sets it. Use `colophons`, `beginnings` or `decorations` in place of `<task_name>`.
 
 **Hugging Face:** models download into `/workspace/.cache/huggingface`. For gated models, `pip install -U huggingface_hub`, then `hf auth login` with a read token.
 
@@ -171,7 +174,7 @@ then, on your laptop, `ssh -N -L 8888:localhost:8888 root@HOST -p PORT`, and ope
 | the biggest folders | `du -sh /workspace/* | sort -h` |
 | the system disk (50 GB) | `df -h /` |
 
-## 9. Good practice and trouble
+## 9. Good practice and troubleshooting
 
 - Push your code often and copy out results: the pod is deleted after the workshop.
 - The GPU is your team's: agree among yourselves who runs what. `nvidia-smi` shows which processes hold memory.
