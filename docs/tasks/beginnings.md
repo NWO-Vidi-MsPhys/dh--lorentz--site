@@ -1,7 +1,5 @@
 # Find where texts begin, and identify them
 
-!!! info "To review before the workshop"
-
 Version 2026-12-02.
 
 ## Context

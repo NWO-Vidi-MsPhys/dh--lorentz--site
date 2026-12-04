@@ -48,10 +48,6 @@ All the tasks' data is in one SURFdrive folder, a folder per task:
 **[the workshop's data on SURFdrive](https://surfdrive.surf.nl/s/YFdPW5raGABtNyg)**. Each task's folder has its
 `README.md` (the text of the [task's page](tasks/colophons.md)), its splits, a sample submission and checksums.
 
-!!! warning "The images are for the workshop only"
-    The page images come from the libraries' digital collections, under their own terms. They're shared for the
-    workshop only: please use them there, and don't pass them on.
-
 On a team's GPU pod, the data is already there, in `/workspace/data`.
 
 ## Toolkit
@@ -85,9 +81,8 @@ For how to create a key, connect to the container, use your IDE for remote devel
 team gets **an API key of its own, with a spending cap**, to use language models in its pipelines or in Dify, until
 the end of the workshop. The organisers send it to the team privately.
 
-!!! danger "Keep the key to your team"
-    Don't commit it, paste it into a notebook you share, or post it anywhere: whoever has the key spends the team's
-    budget. Keep it in an environment variable, as below.
+**Keep the key to your team.** Don't commit it, paste it into a notebook you share, or post it anywhere: whoever has
+the key spends the team's budget. Keep it in an environment variable, as below.
 
 OpenRouter's API is compatible with OpenAI's, so OpenAI's Python client works with it (`pip install openai`):
 

@@ -1,7 +1,5 @@
 # Find the colophons
 
-!!! info "To review before the workshop"
-
 ## Context
 
 The evidence about the date, place and circumstances in which handwritten books were produced is invaluable for exploring the transmission of texts in the Middle Ages. Often, though not always, such information is contained in so-called _colophons_, the notes left by scribes at the end of a text or of a whole book. The extent of detail, the wording and the information contained in colophons vary. In general, however, they record a combination of the following: who was responsible for the book, when, where and for whom it was written, or how long the work took.

@@ -1,7 +1,5 @@
 # GPU pod
 
-!!! info "To review before the workshop"
-
 Each team can request one _pod_, a dedicated container environment with a GPU, for the days of the hackathon. Exact specification may depend on availability at the moment but the default option we aim to provide is a pod with one NVIDIA RTX PRO 6000 with 96 GB of GPU memory, 31 CPUs and 188 GB of memory. Each team member who shares his or her public SSH key will be able to log in to the pod over SSH as `root`, over SSH. The organisers will also have full access to the pods.
 
 All member of one team who share their public key can log in at the same time. All will be logged in as `root`. They will all share the files, the processes, and the GPU. 

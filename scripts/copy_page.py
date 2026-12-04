@@ -1,12 +1,11 @@
 """Copy a Markdown file written elsewhere (e.g., a task's README) into one of the site's pages.
 
-The page gets the file's text, with a note after its title and, optionally, a drawing in its data section, before
-the line that starts describing a page (or another line, with --figure-before). Lists are made valid for
+The page gets the file's text with, optionally, a note after its title (--note) and a drawing in its data section,
+before the line that starts describing a page (or another line, with --figure-before). Lists are made valid for
 Python-Markdown, which MkDocs uses: it needs a blank line before a list, and nested items indented by four spaces
 where GitHub accepts two.
 
     python scripts/copy_page.py <task folder>/README.md docs/tasks/colophons.md \
-        --note scripts/page_notes/colophons.md \
         --figure assets/colophons-page.svg --figure-alt "A page with its lines and a colophon's box"
 """
 

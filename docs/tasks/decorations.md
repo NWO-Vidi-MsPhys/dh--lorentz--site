@@ -1,7 +1,5 @@
 # Find the described decorations
 
-!!! info "To review before the workshop"
-
 Version 2026-12-04.
 
 ## Context
