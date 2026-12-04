@@ -16,8 +16,8 @@ nav:
       - Find the described decorations: tasks/decorations.md
       - Leaderboard: leaderboard.md
   - Practical information:
-      - The week, the data and the services: practical.md
-      - Your team's GPU pod: gpu-pod.md
+      - Planning, data, resources: practical.md
+      - Using a GPU pod: gpu-pod.md
 
 theme:
   name: material
