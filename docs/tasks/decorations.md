@@ -21,7 +21,7 @@ For each data point, provide:
 - the page of the manuscript that contains the described decoration;
 - a bounding box on the identified page that surrounds the described decoration (`[x, y, width, height]`, in the page image's pixels).
 
-The task focuses on two scenes. The decorations were selected by RKD, and nearly all show the Annunciation (Iconclass `73A5`) or the Crucifixion (`73D6`): in dev, 6 Annunciations and 10 Crucifixions of 16 items; in test, 39 Annunciations and 54 Crucifixions of 96 items, and 3 items in all show another subject. Train covers every subject: among its 10,067 images, 174 show the Annunciation and 204 the Crucifixion; their codes select them. The other scenes in a manuscript are what the right page has to be told apart from.
+The task focuses on two scenes. The decorations were selected by RKD and Illuminare scribendo (Research and projects in Art History), and nearly all show the Annunciation (Iconclass `73A5`) or the Crucifixion (`73D6`): in dev, 6 Annunciations and 10 Crucifixions of 16 items; in test, 39 Annunciations and 54 Crucifixions of 96 items, and 3 items in all show another subject. Train covers every subject: among its 10,067 images, 174 show the Annunciation and 204 the Crucifixion; their codes select them. The other scenes in a manuscript are what the right page has to be told apart from.
 
 ## Scoring criteria
 
@@ -158,7 +158,7 @@ One JSON file for the test items, by their `id`: `{id: {"page": page_id, "box": 
 
 ## Sources
 
-The descriptions come from RKD's Byvanck database (RKD – Netherlands Institute for Art History, https://rkd.nl), from a selection RKD prepared for the workshop. The Iconclass labels come from https://iconclass.org.
+The descriptions come from RKD's Byvanck database (RKD – Netherlands Institute for Art History, https://rkd.nl), from a selection RKD and Illuminare scribendo prepared for the workshop. The Iconclass labels come from https://iconclass.org.
 
 Train's lines from RKD come from RKD's knowledge graph (https://data.rkd.nl), under ODC-By; their photos are those RKD marks CC0.
 
