@@ -78,7 +78,7 @@ A manuscript's pages are those of the library's reproduction, in its order: cove
 
 ### Train
 
-Unlike dev and test, train was not curated by hand. Dev and test were selected by RKD from the Byvanck database for the workshop. For each of their data points, the page was found in the IIIF manifest, and a bounding box was proposed automatically, from HORAE_Minit's detections of miniatures and initials where one fitted, then checked and corrected by hand. Train was compiled automatically from two sources:
+Unlike dev and test, train was not curated by hand. Dev and test were selected by RKD and Illuminare scribendo from the Byvanck database for the workshop. For each of their data points, the page was found in the IIIF manifest, and a bounding box was proposed automatically, from HORAE_Minit's detections of miniatures and initials where one fitted, then checked and corrected by hand. Train was compiled automatically from two sources:
 
 - the KB and Huis van het Boek dataset "Medieval Illuminated Manuscripts": 5,030 illuminations with KB's descriptions, each cropped to the illumination. For 2,168 of them, a photo of the whole page is included as well;
 - the rest of the Byvanck database: 5,037 photos of 3,863 decorations with RKD's descriptions. These are RKD's own photos, released under CC0. They show the decoration, its page or the whole opening, and many are in black and white. A decoration with several photos has one line per photo. Photos smaller than 400 pixels on the long side were left out.
