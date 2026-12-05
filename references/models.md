@@ -1,11 +1,8 @@
 # Models and tools
 
-Models, datasets and software that can help with the three tasks: what each does, what it was trained on, its
-licence, and where to get it. Most come from research teams and are described in articles, cited here by author and
-year; the references are at the end of the page, and in BibLaTeX in [models.bib](assets/models.bib). The licences
-are those the models' own pages give: check them before you build on a model.
-
-The tasks already use some of them. CATMuS Medieval 1.6.0, with kraken, read the colophons' and the beginnings'
+Models, datasets and software that can help with the three tasks and beyond. The list is not exhaustive and, with some exceptions,
+prioritises the tools described in articles. See the references are at the end of the page, and in BibLaTeX in [models.bib](assets/models.bib).
+Some of the tools were already  The tasks already use some of them. CATMuS Medieval 1.6.0, with kraken, read the colophons' and the beginnings'
 pages; medieval-yolov11x found the beginnings' regions; HORAE_Minit proposed the decorations' boxes; and SigLIP 2
 ranks pages and regions in the decorations' baseline.
 
