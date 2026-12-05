@@ -28,6 +28,7 @@ writes `site/`, and fails on a broken link or a missing page.
 | Workshop | `docs/index.md` | by hand |
 | Programme | `docs/programme.md` | by hand |
 | Hackathon | `docs/tasks/colophons.md`, `docs/tasks/beginnings.md`, `docs/tasks/decorations.md` | copied from each task's `README.md` |
+| Hackathon: models and tools | `docs/models.md` | written by pandoc from `references/models.md` and the references in `docs/assets/models.bib` |
 | Hackathon: leaderboard | `docs/leaderboard.md` | by hand: the scoring service in a frame |
 | Practical information | `docs/practical.md` | by hand |
 | Your team's GPU pod | `docs/gpu-pod.md` | copied from the toolkit's guide for participants |
@@ -49,11 +50,26 @@ the README's lists valid for MkDocs. With each task's folder at hand:
 
 Then look at the result (`mkdocs serve`) and commit it.
 
+## Updating the page of models and tools
+
+The page's text is in `references/models.md`, with citations as pandoc writes them (`[@key]`, `[@key1; @key2]`, or
+`@key` for "Author (year)"); the references are in `docs/assets/models.bib`, in BibLaTeX, which the page offers for
+download. `scripts/cite_page.py` has [pandoc](https://pandoc.org) (on a Mac: `brew install pandoc`) write the page,
+with the author and year in the text, linked to the references at its end:
+
+```
+.venv/bin/python scripts/cite_page.py references/models.md docs/models.md --bibliography docs/assets/models.bib
+```
+
+It stops on a key that the `.bib` lacks. Then look at the result and commit all three files.
+
 ## Tests
 
 ```
 .venv/bin/python -m unittest discover -s tests
 ```
+
+The tests that run pandoc are skipped where it isn't installed.
 
 ## Publishing
 
