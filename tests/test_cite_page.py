@@ -62,7 +62,7 @@ class Command(unittest.TestCase):
     def test_formats_citations_and_stops_on_warnings(self):
         command = cite_page.pandoc_command(Path("page.md"), Path("refs.bib"))
         self.assertEqual(command[:2], ["pandoc", "page.md"])
-        for option in ("--citeproc", "--fail-if-warnings", "link-citations=true", "gfm"):
+        for option in ("markdown-smart", "--citeproc", "--fail-if-warnings", "link-citations=true", "gfm"):
             self.assertIn(option, command)
         self.assertEqual(command[command.index("--bibliography") + 1], "refs.bib")
 

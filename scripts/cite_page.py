@@ -51,9 +51,10 @@ def source_note(source: Path, bibliography: Path) -> str:
 
 
 def pandoc_command(source: Path, bibliography: Path) -> list[str]:
-    """pandoc, formatting the citations (Chicago author-date, its default) into GitHub-flavoured Markdown."""
+    """pandoc, formatting the citations (Chicago author-date, its default) into GitHub-flavoured Markdown. Quotes and
+    apostrophes stay as written, as on the site's other pages."""
     return [
-        "pandoc", str(source), "--citeproc", "--bibliography", str(bibliography),
+        "pandoc", str(source), "--from", "markdown-smart", "--citeproc", "--bibliography", str(bibliography),
         "--metadata", "link-citations=true", "--to", "gfm", f"--columns={COLUMNS}", "--fail-if-warnings",
     ]
 
