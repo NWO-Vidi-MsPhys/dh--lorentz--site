@@ -5,6 +5,7 @@ Each team can request one _pod_, a dedicated container environment with a GPU, f
 All member of one team who share their public key can log in at the same time. All will be logged in as `root`. They will all share the files, the processes, and the GPU. 
 
 If a clear distinction between files, work, and processes of different members of a team is required, team members can:
+
 - keep folders of their own in `/workspace` creating subfolders that clearly identifying them (e.g. `/workspace/anna`);
 - name their tmux sessions;
 - set their git identity per repository (section 4).
@@ -14,12 +15,13 @@ Below, `HOST` and `PORT` stand for the team's container address and port, which 
 ## 1. SSH key
 
 An SSH key is required if you want to log in. Therefore, make sure that you have one. 
+
 1. Look for existing keys on the machine you are going to use: `ls ~/.ssh/*.pub` (macOS, Linux, Windows PowerShell).
 2. If you do not have a key, create one. For example, run  
-```
-ssh-keygen -t ed25519
-```
-pressing Enter to keep the defaults (using a passphrase is recommended). 
+    ```
+    ssh-keygen -t ed25519
+    ```
+   pressing Enter to keep the defaults (using a passphrase is recommended). 
 3. Send the organisers your team's name and the contents of `~/.ssh/id_ed25519.pub`. **Make sure that you are sending the contents of the file ending with `.pub`! Never share the file without `.pub`.**
 
 ## 2. Connecting
@@ -188,6 +190,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 ```
 
   `usage` is everything the key has spent, `usage_daily` today's (the UTC day), `limit_remaining` what's left before requests are refused with `402`; `null` means the key has no limit of its own, and only the account's balance applies.
+
 - Each answer carries its own cost, in dollars, as `usage.cost` (with the `openai` Python client: `response.usage.cost`). Add it up over a run; run a few dozen images first to know what the whole set will cost.
 - In the browser, for the account the key belongs to: [Activity](https://openrouter.ai/activity) (spending by model and day), [Credits](https://openrouter.ai/settings/credits) (the balance) and [Keys](https://openrouter.ai/settings/keys) (each key's spending and limit). If the key isn't from your own account, use the `curl` above.
 
