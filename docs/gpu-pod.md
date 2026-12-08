@@ -191,7 +191,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 - Each answer carries its own cost, in dollars, as `usage.cost` (with the `openai` Python client: `response.usage.cost`). Add it up over a run; run a few dozen images first to know what the whole set will cost.
 - In the browser, for the account the key belongs to: [Activity](https://openrouter.ai/activity) (spending by model and day), [Credits](https://openrouter.ai/settings/credits) (the balance) and [Keys](https://openrouter.ai/settings/keys) (each key's spending and limit). If the key isn't from your own account, use the `curl` above.
 
-## 9. Good practice and troubleshooting
+## 10. Good practice and troubleshooting
 
 - Push your code often and copy out results: the pod is deleted after the workshop.
 - The GPU is your team's: agree among yourselves who runs what. `nvidia-smi` shows which processes hold memory.
