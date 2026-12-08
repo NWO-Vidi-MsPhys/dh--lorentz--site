@@ -172,6 +172,25 @@ then, on your laptop, `ssh -N -L 8888:localhost:8888 root@HOST -p PORT`, and ope
 | the biggest folders | `du -sh /workspace/* | sort -h` |
 | the system disk (50 GB) | `df -h /` |
 
+## 9. Costs
+
+Pod costs $2.72 an hour, about $70 for 24 hours but only the organizers can see the cost programmatically. 
+Still, you can calculate the cost using the running time: 
+
+```
+ps -o etimes= -p 1 | awk '{ printf "running for %.1f h: about $%.0f at $2.72/h\n", $1 / 3600, $1 / 3600 * 2.72 }'
+```
+
+OpenRouter. To check how much you have spent, use the command below with the key in place of `$OPENROUTER_API_KEY`:
+
+```
+curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | jq '.data | {usage, usage_daily, limit, limit_remaining, limit_reset}'
+```
+
+  `usage` is everything the key has spent, `usage_daily` today's (the UTC day), `limit_remaining` what's left before requests are refused with `402`; `null` means the key has no limit of its own, and only the account's balance applies.
+- Each answer carries its own cost, in dollars, as `usage.cost` (with the `openai` Python client: `response.usage.cost`). Add it up over a run; run a few dozen images first to know what the whole set will cost.
+- In the browser, for the account the key belongs to: [Activity](https://openrouter.ai/activity) (spending by model and day), [Credits](https://openrouter.ai/settings/credits) (the balance) and [Keys](https://openrouter.ai/settings/keys) (each key's spending and limit). If the key isn't from your own account, use the `curl` above.
+
 ## 9. Good practice and troubleshooting
 
 - Push your code often and copy out results: the pod is deleted after the workshop.
